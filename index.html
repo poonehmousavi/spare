@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhancing Audio Reasoning via Semantic Summary Prediction</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --bg-color: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #334155;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 0 0 2rem 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-box {
+            background: #fffbeb;
+            color: #d97706;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #f59e0b;
+            margin: 2rem auto;
+            max-width: 800px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Section Styles */
+        section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Abstract */
+        .abstract-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* Pipeline Figure */
+        .figure-container {
+            text-align: center;
+            background: #f1f5f9;
+            border: 2px dashed #cbd5e1;
+            border-radius: 1rem;
+            padding: 3rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .figure-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Citation Box */
+        .citation-wrapper {
+            position: relative;
+            background: #1e293b;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+        }
+
+        pre {
+            margin: 0;
+            color: #e2e8f0;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.3rem;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Audio Demos Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        th:first-child { border-radius: 0.5rem 0 0 0; }
+        th:last-child { border-radius: 0 0.5rem 0 0; }
+
+        td {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even) { background-color: #f8fafc; }
+
+        .reasoning-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e2e8f0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            height: 100%;
+        }
+
+        .ours {
+            border: 2px solid var(--secondary) !important;
+            background: #fdf2f8 !important;
+        }
+
+        audio {
+            width: 200px;
+            outline: none;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container" style="padding: 0;">
+            <h1>Enhancing Audio Reasoning via Semantic Summary Prediction</h1>
+            <div class="badges" style="display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem;">
+                <button style="background: rgba(255, 255, 255, 0.3); color: white; border: 2px solid rgba(255, 255, 255, 0.5); padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: not-allowed; font-family: 'Poppins', sans-serif; display: flex; align-items: center; gap: 0.5rem;" disabled>
+                    <i class="fa-solid fa-file-pdf"></i> arXiv Paper (Coming Soon)
+                </button>
+                <a href="https://github.com/YOUR_USERNAME/SPARE" target="_blank" style="background: rgba(255, 255, 255, 0.9); color: #667eea; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; transition: background 0.3s;" onmouseover="this.style.background='white'" onmouseout="this.style.background='rgba(255, 255, 255, 0.9)'">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- <div style="text-align: center; margin: 2rem 0;">
+            <a href="https://github.com/YOUR_USERNAME/SPARE" target="_blank" class="btn-primary" style="display: inline-block; padding: 1rem 2rem; background-color: #6366f1; color: white; text-decoration: none; border-radius: 0.5rem; font-weight: 600; transition: background-color 0.3s;">
+                <i class="fa-brands fa-github"></i> MMAR/MMAU on GitHub
+            </a>
+        </div> -->
+
+        <section id="abstract">
+            <h2><i class="fa-solid fa-book-open"></i> Abstract</h2>
+            <p class="abstract-text">
+                Large Audio Language Models (LALMs) perform well on complex question answering but often show a reasoning gap, where explicit Chain-of-Thought (CoT) reduces accuracy compared to direct answers. We hypothesize that long reasoning sequences shift attention away from the audio input. To address this, we propose SPARE (Semantic Prediction for Audio REasoning), which introduces a register token aligned with the final conclusion using a cosine similarity loss with a Sentence-BERT embedding. This conditions the model’s latent space with the target semantic goal before reasoning begins. Experiments on MMAU and MMAR with SALMONN show improved zero-shot reasoning and stronger early attention to audio without additional inference cost.
+            </p>
+        </section>
+
+        <section id="pipeline">
+            <h2><i class="fa-solid fa-diagram-project"></i> SPARE Pipeline</h2>
+            <div class="figure-container">
+                <img src="figures/method.png" alt="SPARE Pipeline Method" style="max-width: 100%; height: auto;">
+            </div>
+        </section>
+
+        <section id="demos">
+            <h2><i class="fa-solid fa-headphones"></i> Audio & Reasoning Demos</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><i class="fa-solid fa-music"></i> Audio Input</th>
+                            <th><i class="fa-solid fa-robot"></i> Pretrained SALMONN</th>
+                            <th><i class="fa-solid fa-wrench"></i> SFT SALMONN</th>
+                            <th><i class="fa-solid fa-microchip"></i> Mutor</th>
+                            <th><i class="fa-solid fa-star"></i> SPARE (Ours)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <audio controls>
+                                    <source src="audios/demo1.wav" type="audio/mpeg">
+                                    Your browser does not support the audio element.
+                                </audio>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem;"><strong>Q:</strong> What is the main instrument playing here?</p>
+                            </td>
+                            <td><div class="reasoning-text">Placeholder reasoning generated by Pretrained SALMONN...</div></td>
+                            <td><div class="reasoning-text">Placeholder reasoning generated by SFT SALMONN...</div></td>
+                            <td><div class="reasoning-text">Placeholder reasoning generated by Mutor...</div></td>
+                            <td><div class="reasoning-text ours"><strong>[Target Concept: Piano]</strong><br><br>Placeholder reasoning guided by semantic summary prediction...</div></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <audio controls>
+                                    <source src="audios/demo1.wav" type="audio/mpeg">
+                                </audio>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem;"><strong>Q:</strong> Describe the acoustic environment.</p>
+                            </td>
+                            <td><div class="reasoning-text">Placeholder reasoning...</div></td>
+                            <td><div class="reasoning-text">Placeholder reasoning...</div></td>
+                            <td><div class="reasoning-text">Placeholder reasoning...</div></td>
+                            <td><div class="reasoning-text ours"><strong>[Target Concept: Echoing Hallway]</strong><br><br>Placeholder reasoning...</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="citation">
+            <h2><i class="fa-solid fa-quote-right"></i> Citation (arXiv)</h2>
+            <div class="citation-wrapper">
+                <button class="copy-btn" onclick="copyCitation()">
+                    <i class="fa-regular fa-copy"></i> Copy
+                </button>
+                <pre id="bibtex">@article{your_name202Xspare,
+  title={Enhancing Audio Reasoning via Semantic Summary Prediction},
+  author={Firstname Lastname and Firstname Lastname},
+  journal={arXiv preprint arXiv:XXXX.XXXXX},
+  year={2026}
+}</pre>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function copyCitation() {
+            const bibtexText = document.getElementById('bibtex').innerText;
+            navigator.clipboard.writeText(bibtexText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+                btn.style.background = '#10b981'; // Success green
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = 'var(--primary)';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
